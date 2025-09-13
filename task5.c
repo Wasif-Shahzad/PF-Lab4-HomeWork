@@ -1,0 +1,124 @@
+/* Lab 4 - HomeWork - task5.c */
+#include <stdio.h>
+
+int main() {
+    // TODO: implement task 5
+    // prizes for small pizza: 8, 15, 21
+    // prizes for medium pizza: 10 17, 23
+    // prizes for large pizza: 12, 19, 25
+    printf("We offer: \n");
+    printf("1. Small pizza\n");
+    printf("2. Medium pizza\n");
+    printf("3. Large pizza\n");
+
+    int choice;
+    printf("Enter your choice(1-3): ");
+    scanf("%d", &choice);
+    printf("\n");
+    
+    double total_cost = 0;
+    
+    if(choice == 1) {
+        printf("You have chosen Small pizza\n");
+        printf("A small pizza costs $8\n");
+        printf("How many pizzas do you want? ");
+        int quantity;
+        scanf(" %d", &quantity);
+        if(quantity == 1) {
+            total_cost = 8;
+        } else {
+            printf("\n");
+            printf("Check our multi-pizza deals\n");
+            printf("2 small pizzas cost $15\n");
+            printf("3 small pizzas cost $21\n");
+            printf("How many pizzas do you want? ");
+            scanf(" %d", &quantity);
+            if(quantity == 2) {
+                total_cost = 15;
+            } else if(quantity == 3) {
+                total_cost = 21;
+            } else {
+                printf("We don't have that many pizzas\n");
+                return 0;
+            }
+        }
+    } else if(choice == 2) {
+        printf("You have chosen Medium pizza\n");
+        printf("A medium pizza costs $10\n");
+        printf("How many pizzas do you want? ");
+        int quantity;
+        scanf(" %d", &quantity);
+        if(quantity == 1) {
+            total_cost = 10;
+        } else {
+            printf("\n");
+            printf("Check our multi-pizza deals\n");
+            printf("2 medium pizzas cost $17\n");
+            printf("3 medium pizzas cost $23\n");
+            printf("How many pizzas do you want? ");
+            scanf(" %d", &quantity);
+            if(quantity == 2) {
+                total_cost = 17;
+            } else if(quantity == 3) {
+                total_cost = 23;
+            } else {
+                printf("We don't have that many pizzas\n");
+                return 0;
+            }
+        }
+    } else if(choice == 3) {
+        printf("You have chosen Large pizza\n");
+        printf("A large pizza costs $12\n");
+        printf("How many pizzas do you want? ");
+        int quantity;
+        scanf(" %d", &quantity);
+        if(quantity == 1) {
+            total_cost = 12;
+        } else {
+            printf("\n");
+            printf("Check our multi-pizza deals\n");
+            printf("2 large pizzas cost $19\n");
+            printf("3 large pizzas cost $25\n");
+            printf("How many pizzas do you want? ");
+            scanf(" %d", &quantity);
+            if(quantity == 2) {
+                total_cost = 19;
+            } else if(quantity == 3) {
+                total_cost = 25;
+            } else {
+                printf("We don't have that many pizzas\n");
+                return 0;
+            }
+        }
+    } else {
+        printf("Invalid choice\n");
+        return 0;
+    }
+
+    printf("\n");
+    printf("We offer: \n");
+    printf("Regular crust for $0\n");
+    printf("Thin crust for $1\n");
+    printf("Stuffed crust for $2\n");
+    int crust_choice;
+    printf("Enter your choice(1-3): ");
+    scanf(" %d", &crust_choice);
+    if(crust_choice == 2) {
+        total_cost += 1;
+    } else if(crust_choice == 3) {
+        total_cost += 2;
+    } else if(crust_choice != 1) {
+        printf("Invalid choice\n");
+        return 0;
+    }
+
+    printf("\n");
+    printf("Do you need extra cheese? (Y/N) ");
+    char choice_cheese;
+    scanf(" %c", &choice_cheese);
+    if(choice_cheese == 'Y' || choice_cheese == 'y') {
+        total_cost += 1.5;
+    }
+    printf("Your total is $%.2f\n", total_cost);
+    return 0;
+}
